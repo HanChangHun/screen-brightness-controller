@@ -4,6 +4,10 @@ Windows 트레이에서 모니터별 또는 전체 화면을 어둡게 조절하
 
 [다운로드](https://github.com/HanChangHun/ScreenBrightController/releases/latest) · [English](README.md)
 
+![Link displays를 해제해 첫 번째 모니터만 어둡게 한 뒤, 두 모니터를 함께 조절하고 원래 감마로 복원하는 과정](docs/display-controls.gif)
+
+*오른쪽 두 화면은 디밍 효과를 재현한 예시입니다. 값이 클수록 화면이 어두워집니다.*
+
 ## 주요 기능
 
 - 모니터별·전체 디밍 조절, 0–90의 모든 정수 지원
@@ -16,7 +20,8 @@ Windows 트레이에서 모니터별 또는 전체 화면을 어둡게 조절하
 
 1. [최신 릴리스](https://github.com/HanChangHun/ScreenBrightController/releases/latest)에서 `ScreenBrightController_<버전>_x64-setup.exe`를 내려받아 설치합니다.
 2. 시작 메뉴에서 실행한 뒤 트레이 아이콘을 왼쪽 클릭합니다.
-3. 슬라이더로 조절합니다. **Restore original**로 복원하고, 종료할 때는 트레이 우클릭 메뉴의 **Restore and quit**을 선택합니다.
+3. **Link displays**를 해제하면 모니터별로 조절할 수 있습니다. 다시 선택하면 맨 위 슬라이더로 체크한 모니터를 함께 조절합니다.
+4. **↺ Restore original**을 눌러 원래 감마로 복원합니다. 앱을 종료하려면 트레이 아이콘을 우클릭해 **Restore and quit**을 선택합니다.
 
 Windows x64가 필요합니다. 관리자 권한 없이 설치하며, WebView2가 없으면 설치 파일에 포함된 Microsoft 설치 도구로 함께 설치합니다(인터넷 연결 필요). 실행만으로 디밍이 적용되지 않으며, 조절 창을 숨겨도 적용 중인 디밍은 유지됩니다.
 

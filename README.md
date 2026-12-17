@@ -4,6 +4,10 @@ Dim individual monitors or all displays together from the Windows system tray.
 
 [Download](https://github.com/HanChangHun/ScreenBrightController/releases/latest) · [한국어](README.ko.md)
 
+![Clear Link displays, dim Display 1, link both displays and restore the original gamma](docs/display-controls.gif)
+
+*The two monitor previews simulate dimming. Higher values make the screen darker.*
+
 ## Features
 
 - Adjust monitors independently or together, with dimming values from 0 to 90.
@@ -16,7 +20,8 @@ Dim individual monitors or all displays together from the Windows system tray.
 
 1. Download and install `ScreenBrightController_<version>_x64-setup.exe` from the [latest release](https://github.com/HanChangHun/ScreenBrightController/releases/latest).
 2. Launch from the Start menu, then left-click the tray icon to open the controls.
-3. Adjust the sliders. Use **Restore original** to reset, or right-click the tray icon and choose **Restore and quit** to exit.
+3. Clear **Link displays** to adjust each monitor separately. Select it again to use the top slider for all checked monitors.
+4. Click **↺ Restore original** to reset the display gamma. To exit, right-click the tray icon and choose **Restore and quit**.
 
 Requires Windows x64. The installer needs no administrator rights and installs WebView2 if missing, using Microsoft's bootstrapper bundled in the installer (internet connection required). Launching does not apply dimming; hiding the popup keeps active dimming running.
 
