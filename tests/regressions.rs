@@ -45,8 +45,8 @@ fn update_release_accepts_only_new_stable_exact_repository_assets() {
     let raw = |tag: &str| {
         serde_json::json!({
             "tag_name":tag,"draft":false,"prerelease":false,"body":"Notes",
-            "assets":[{"name":"ScreenBrightController_0.6.3_x64-setup.exe","size":1000,"browser_download_url":"https://github.com/HanChangHun/ScreenBrightController/releases/download/v0.6.3/ScreenBrightController_0.6.3_x64-setup.exe"},
-            {"name":"SHA256SUMS.txt","size":110,"browser_download_url":"https://github.com/HanChangHun/ScreenBrightController/releases/download/v0.6.3/SHA256SUMS.txt"}]
+            "assets":[{"name":"ScreenBrightController_0.6.3_x64-setup.exe","size":1000,"browser_download_url":"https://github.com/HanChangHun/screen-brightness-controller/releases/download/v0.6.3/ScreenBrightController_0.6.3_x64-setup.exe"},
+            {"name":"SHA256SUMS.txt","size":110,"browser_download_url":"https://github.com/HanChangHun/screen-brightness-controller/releases/download/v0.6.3/SHA256SUMS.txt"}]
         })
     };
     let good = raw("v0.6.3");
@@ -71,6 +71,11 @@ fn update_release_accepts_only_new_stable_exact_repository_assets() {
         bad[key] = true.into();
         assert!(Release::parse(&bad.to_string(), "0.6.2").is_err());
     }
+    // A valid filename on another GitHub repository must fail validation too.
+    let wrong_repo = good
+        .to_string()
+        .replace("/screen-brightness-controller/", "/other-project/");
+    assert!(Release::parse(&wrong_repo, "0.6.2").is_err());
     let mut bad = good.clone();
     bad["assets"][0]["browser_download_url"] = "https://evil.example/setup.exe".into();
     assert!(Release::parse(&bad.to_string(), "0.6.2").is_err());

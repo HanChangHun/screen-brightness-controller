@@ -3,7 +3,7 @@ use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 pub const MAX_DOWNLOAD: u64 = 64 * 1024 * 1024;
 pub const LATEST: &str =
-    "https://api.github.com/repos/HanChangHun/ScreenBrightController/releases/latest";
+    "https://api.github.com/repos/HanChangHun/screen-brightness-controller/releases/latest";
 #[derive(Clone, Serialize)]
 pub struct Release {
     pub version: String,
@@ -53,7 +53,7 @@ impl Release {
         }
         let name = format!("ScreenBrightController_{text}_x64-setup.exe");
         let base = format!(
-            "https://github.com/HanChangHun/ScreenBrightController/releases/download/{}",
+            "https://github.com/HanChangHun/screen-brightness-controller/releases/download/{}",
             m.tag_name
         );
         let asset = |name: &str, max: u64| -> Result<&Asset, String> {

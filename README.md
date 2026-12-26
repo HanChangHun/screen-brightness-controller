@@ -2,7 +2,7 @@
 
 Dim individual monitors or all displays together from the Windows system tray.
 
-[Download](https://github.com/HanChangHun/ScreenBrightController/releases/latest) · [한국어](README.ko.md)
+[Download](https://github.com/HanChangHun/screen-brightness-controller/releases/latest) · [한국어](README.ko.md)
 
 ![Clear Link displays, dim Display 1, link both displays and restore the original gamma](docs/display-controls.gif)
 
@@ -18,7 +18,9 @@ Dim individual monitors or all displays together from the Windows system tray.
 
 ## Get started
 
-1. Download and install `ScreenBrightController_<version>_x64-setup.exe` from the [latest release](https://github.com/HanChangHun/ScreenBrightController/releases/latest).
+**Upgrading from v0.6.7 or earlier?** After the repository rename, the built-in updater in those versions rejects the new download URLs. When a newer version is available, choose **Restore and quit** from the tray, then download and run its installer from [GitHub Releases](https://github.com/HanChangHun/screen-brightness-controller/releases/latest). This manual step is needed once.
+
+1. Download and install `ScreenBrightController_<version>_x64-setup.exe` from the [latest release](https://github.com/HanChangHun/screen-brightness-controller/releases/latest).
 2. Launch from the Start menu, then left-click the tray icon to open the controls.
 3. Clear **Link displays** to adjust each monitor separately. Select it again to use the top slider for all checked monitors.
 4. Click **↺ Restore original** to reset the display gamma. To exit, right-click the tray icon and choose **Restore and quit**.
@@ -49,4 +51,4 @@ See the [release guide](docs/RELEASING.md) for tests, build outputs and packagin
 
 ## Documentation
 
-[Usage guide](docs/USAGE.md) · [Manual checks](MANUAL_TESTS.md) · [Issues](https://github.com/HanChangHun/ScreenBrightController/issues)
+[Usage guide](docs/USAGE.md) · [Manual checks](MANUAL_TESTS.md) · [Issues](https://github.com/HanChangHun/screen-brightness-controller/issues)

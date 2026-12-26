@@ -4,7 +4,9 @@
 
 ## 설치와 업데이트
 
-[GitHub Releases](https://github.com/HanChangHun/ScreenBrightController/releases/latest)에서 `ScreenBrightController_<버전>_x64-setup.exe`를 내려받습니다. Windows x64와 Microsoft Edge WebView2 Runtime이 필요합니다.
+**v0.6.7 이하를 사용 중이신가요?** 저장소 이름이 바뀌어 기존 앱에서는 새 주소로 업데이트할 수 없습니다. 다음 버전이 나오면 트레이 메뉴에서 **Restore and quit**을 선택한 뒤 [GitHub Releases](https://github.com/HanChangHun/screen-brightness-controller/releases/latest)에서 새 설치 파일을 내려받아 한 번만 수동으로 설치하세요.
+
+[GitHub Releases](https://github.com/HanChangHun/screen-brightness-controller/releases/latest)에서 `ScreenBrightController_<버전>_x64-setup.exe`를 내려받습니다. Windows x64와 Microsoft Edge WebView2 Runtime이 필요합니다.
 
 - 관리자 권한 없이 현재 사용자에게 설치합니다.
 - 시작 메뉴·바탕 화면 바로가기와 Windows 설치된 앱 목록에 등록합니다.

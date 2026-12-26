@@ -2,7 +2,7 @@
 
 Windows 트레이에서 모니터별 또는 전체 화면을 어둡게 조절하는 유틸리티입니다.
 
-[다운로드](https://github.com/HanChangHun/ScreenBrightController/releases/latest) · [English](README.md)
+[다운로드](https://github.com/HanChangHun/screen-brightness-controller/releases/latest) · [English](README.md)
 
 ![Link displays를 해제해 첫 번째 모니터만 어둡게 한 뒤, 두 모니터를 함께 조절하고 원래 감마로 복원하는 과정](docs/display-controls.gif)
 
@@ -18,7 +18,9 @@ Windows 트레이에서 모니터별 또는 전체 화면을 어둡게 조절하
 
 ## 시작하기
 
-1. [최신 릴리스](https://github.com/HanChangHun/ScreenBrightController/releases/latest)에서 `ScreenBrightController_<버전>_x64-setup.exe`를 내려받아 설치합니다.
+**v0.6.7 이하를 사용 중이신가요?** 저장소 이름이 바뀌어 기존 앱에서는 새 주소로 업데이트할 수 없습니다. 다음 버전이 나오면 트레이 메뉴에서 **Restore and quit**을 선택한 뒤 [GitHub Releases](https://github.com/HanChangHun/screen-brightness-controller/releases/latest)에서 새 설치 파일을 내려받아 한 번만 수동으로 설치하세요.
+
+1. [최신 릴리스](https://github.com/HanChangHun/screen-brightness-controller/releases/latest)에서 `ScreenBrightController_<버전>_x64-setup.exe`를 내려받아 설치합니다.
 2. 시작 메뉴에서 실행한 뒤 트레이 아이콘을 왼쪽 클릭합니다.
 3. **Link displays**를 해제하면 모니터별로 조절할 수 있습니다. 다시 선택하면 맨 위 슬라이더로 체크한 모니터를 함께 조절합니다.
 4. **↺ Restore original**을 눌러 원래 감마로 복원합니다. 앱을 종료하려면 트레이 아이콘을 우클릭해 **Restore and quit**을 선택합니다.
@@ -49,4 +51,4 @@ npm --prefix app run build
 
 ## 문서
 
-[사용 가이드](docs/USAGE.ko.md) · [수동 확인](MANUAL_TESTS.md) · [문제 제보](https://github.com/HanChangHun/ScreenBrightController/issues)
+[사용 가이드](docs/USAGE.ko.md) · [수동 확인](MANUAL_TESTS.md) · [문제 제보](https://github.com/HanChangHun/screen-brightness-controller/issues)

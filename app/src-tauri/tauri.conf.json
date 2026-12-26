@@ -35,7 +35,7 @@
     "targets": ["nsis"],
     "createUpdaterArtifacts": false,
     "publisher": "HanChangHun",
-    "homepage": "https://github.com/HanChangHun/ScreenBrightController",
+    "homepage": "https://github.com/HanChangHun/screen-brightness-controller",
     "shortDescription": "Per-display gamma dimming with a recovery watchdog",
     "icon": ["icons/icon.png", "icons/icon.ico"],
     "windows": {
