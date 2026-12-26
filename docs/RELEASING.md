@@ -54,7 +54,7 @@ The installer hooks never touch the per-user `ScreenBrightController` Run value,
 2. Copy the installer to `dist/ScreenBrightController_<version>_x64-setup.exe`. Compute `SHA256SUMS.txt` from its actual bytes.
 3. Create a **draft** GitHub release for the exact source commit, with the installer and checksum file. Never replace an already published version silently.
 4. Read back release assets, download them again, and compare hashes. Complete install acceptance before publishing the draft as the latest normal release.
-5. Link the release and note that updates are manual and the executable is not code-signed.
+5. Link the release and explain the [one-time manual upgrade from v0.6.7 or earlier](../README.md#get-started). Newer versions check for updates automatically and let the user choose **Install & restart**. Note that the installer is unsigned.
 6. Once the separate installed app is verified, delete only the enumerated obsolete `dist` executables. Keep the current installer and checksum file; do not delete source, icons, app data, or active executables.
 
 Native dimming limits, HDR/ICC/Night Light conflicts, hotplug and recovery limitations remain as documented in the README and `MANUAL_TESTS.md`. Passing installer checks does not establish perceived gamma effects or Windows login behavior.
