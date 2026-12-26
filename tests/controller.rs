@@ -33,6 +33,32 @@ fn refuses_unknown_duplicate_or_unsafe_targets_before_any_write() {
     assert!(c.driver.armed.is_empty());
 }
 #[test]
+fn malformed_original_cannot_trigger_reset_or_partially_apply_a_batch() {
+    for malformed in [
+        vec![],
+        vec![vec![0; 256]; 2],
+        vec![vec![0; 256]; 4],
+        vec![vec![0; 256], vec![0; 255], vec![0; 256]],
+        vec![vec![0; 257]; 3],
+    ] {
+        let mut c = Controller::new(Mock::default()).unwrap();
+        c.monitors[1].original = Some(malformed.clone());
+        assert!(c
+            .apply_continuous(&["mock-1".into(), "mock-2".into()], 75)
+            .is_err());
+        assert!(c.reset_baseline("mock-2").is_err());
+        assert!(c.driver.armed.is_empty());
+        assert_eq!(c.driver.writes, 0);
+        assert_eq!(c.monitors[1].original.as_ref(), Some(&malformed));
+
+        let mut guard = screen_bright_controller::guard::Guard::new(Mock::default()).unwrap();
+        guard.monitors = c.monitors;
+        assert!(guard.arm_continuous("mock-2", 10, 0).is_err());
+        assert!(guard.armed.is_empty() && guard.continuous.is_empty());
+        assert_eq!(guard.driver.writes, 0);
+    }
+}
+#[test]
 fn restore_only_changed_display_to_saved_original() {
     let mut c = Controller::new(Mock::default()).unwrap();
     c.restore_all().unwrap();

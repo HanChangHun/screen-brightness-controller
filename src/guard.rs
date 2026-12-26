@@ -29,7 +29,7 @@ impl<D: Driver> Guard<D> {
         let original = monitor(&self.monitors, id)
             .and_then(|m| m.original.as_ref())
             .ok_or("unknown display or unreadable original")?;
-        crate::scale(original, 100)?;
+        crate::validate_scale(original, 100)?;
         self.armed
             .insert(id.into(), now.saturating_add(lease * 1000));
         self.continuous.insert(id.into());

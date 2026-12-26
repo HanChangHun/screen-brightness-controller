@@ -81,7 +81,7 @@ impl Driver for Native {
         Ok(ramp.iter().map(|c| c.to_vec()).collect())
     }
     fn set(&mut self, id: &str, ramp: &Ramp) -> Result<bool, String> {
-        crate::scale(ramp, 100)?;
+        crate::validate_scale(ramp, 100)?;
         let dc = open(id)?;
         let mut raw = [[0u16; 256]; 3];
         for (dst, src) in raw.iter_mut().zip(ramp) {

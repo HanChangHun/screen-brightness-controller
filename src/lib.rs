@@ -26,11 +26,13 @@ pub fn dimming_percent(dim: i64) -> Result<u8, String> {
 pub fn linear_ramp() -> Ramp {
     vec![(0..=255u16).map(|i| i * 257).collect(); 3]
 }
+fn valid_ramp_shape(ramp: &Ramp) -> bool {
+    ramp.len() == 3 && ramp.iter().all(|channel| channel.len() == 256)
+}
 /// A saved original this far below linear was probably captured while still dimmed (both
 /// processes died). ICC/VCGT calibration stays near the top, so this only warns.
 pub fn looks_dimmed(ramp: &Ramp) -> bool {
-    ramp.iter()
-        .all(|c| c.last().is_some_and(|top| *top < 39321))
+    valid_ramp_shape(ramp) && ramp.iter().all(|channel| channel[255] < 39321)
 }
 /// Top value of each channel, e.g. `65535/65535/65535`, for diagnostics.
 pub fn tops(ramp: &Ramp) -> String {
@@ -39,13 +41,15 @@ pub fn tops(ramp: &Ramp) -> String {
         .collect::<Vec<_>>()
         .join("/")
 }
-pub fn scale(original: &Ramp, percent: u8) -> Result<Ramp, String> {
-    if !(10..=100).contains(&percent)
-        || original.len() != 3
-        || original.iter().any(|c| c.len() != 256)
-    {
+// Preflight a batch or an unscaled write without allocating a throwaway ramp.
+fn validate_scale(original: &Ramp, percent: u8) -> Result<(), String> {
+    if !(10..=100).contains(&percent) || !valid_ramp_shape(original) {
         return Err("requires 10..100% and a 3x256 ramp".into());
     }
+    Ok(())
+}
+pub fn scale(original: &Ramp, percent: u8) -> Result<Ramp, String> {
+    validate_scale(original, percent)?;
     Ok(original
         .iter()
         .map(|channel| {

@@ -77,10 +77,10 @@ impl<D: Driver> Controller<D> {
                 return Err("duplicate display".into());
             }
             let original = monitor(&self.monitors, id)
-                .and_then(|m| m.original.clone())
+                .and_then(|m| m.original.as_ref())
                 .ok_or("unknown display")?;
-            crate::scale(&original, percent)?;
-            targets.push((id, original));
+            crate::validate_scale(original, percent)?;
+            targets.push((id, original.clone()));
         }
         let mut out = vec![];
         for (id, original) in targets {
@@ -99,13 +99,11 @@ impl<D: Driver> Controller<D> {
                 self.driver.arm_continuous(id)?;
                 self.changed.insert(id.clone());
             }
+            // Protect the attempted write even if SET/read fails. Never recapture originals.
             let previous = self
                 .expected
-                .get(id)
-                .cloned()
-                .unwrap_or_else(|| original.clone());
-            // Protect the attempted write even if SET/read fails. Never recapture originals.
-            self.expected.insert(id.clone(), ramp.clone());
+                .insert(id.clone(), ramp.clone())
+                .unwrap_or(original);
             let api_success = self.driver.set(id, &ramp)?;
             let readback = self.driver.read(id);
             let kept_previous = readback.as_ref() == Ok(&previous) && previous != ramp;
